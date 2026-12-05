@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS ScriptHub - 腳本在線執行與管理平台</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/modal.css">
+</head>
+<body>
+  <div id="app">
+    <!-- ==========================================
+         登入頁面 (Login View)
+         ========================================== -->
+    <section id="login-view" class="view-container login-view-wrapper">
+      <div class="login-card">
+        <div class="login-header">
+          <div class="login-logo-circle">
+            <svg class="login-logo-icon" viewBox="0 0 24 24">
+              <polyline points="4 17 10 11 4 5"></polyline>
+              <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
+          </div>
+          <h1 class="login-title">JS ScriptHub</h1>
+          <p class="login-subtitle">腳本在線管理與執行平台</p>
+        </div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label class="form-label" for="login-username">
+              <span>使用者名稱</span>
+              <span class="required-mark">*</span>
+            </label>
+            <input type="text" id="login-username" class="form-control" placeholder="請輸入使用者名稱 (預設: admin)" autocomplete="username" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">
+              <span>登入密碼</span>
+              <span class="required-mark">*</span>
+            </label>
+            <input type="password" id="login-password" class="form-control" placeholder="請輸入登入密碼 (預設: admin123)" autocomplete="current-password" required>
+          </div>
+
+          <div class="login-actions-group">
+            <button type="submit" id="btn-login-submit" class="btn btn-primary login-submit-btn">
+              <span>立即登入</span>
+            </button>
+            <button type="button" id="btn-forgot-password" class="btn btn-secondary login-reset-btn" title="點擊立即重置密碼並顯示一次">
+              <span>忘記密碼？</span>
+            </button>
+          </div>
+
+          <div class="login-footer-links">
+            <a href="/readme.html" class="readme-link" title="前往查看專案說明與規格文件">
+              <svg class="btn-svg-icon" viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+              </svg>
+              <span>查看系統說明文件 (README.md)</span>
+            </a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         儀表板管理頁面 (Dashboard View)
+         ========================================== -->
+    <section id="dashboard-view" class="view-container hidden">
+      <!-- 導覽列 -->
+      <header class="header-navbar">
+        <div class="navbar-content">
+          <div class="brand-section">
+            <div class="brand-logo-wrapper">
+              <svg class="brand-logo-icon" viewBox="0 0 24 24">
+                <polyline points="4 17 10 11 4 5"></polyline>
+                <line x1="12" y1="19" x2="20" y2="19"></line>
+              </svg>
+            </div>
+            <div class="brand-text-wrapper">
+              <div class="brand-title">
+                <span>JS ScriptHub</span>
+                <span class="brand-badge">Node.js 執行器</span>
+              </div>
+              <span class="brand-subtitle">腳本在線執行與管理系統</span>
+            </div>
+          </div>
+
+          <div class="user-profile-section">
+            <div class="user-badge">
+              <span class="user-avatar-dot"></span>
+              <span id="current-user-display" class="user-name-text">admin</span>
+            </div>
+            <button id="btn-logout" class="btn btn-ghost btn-sm" title="結束當前登入狀態">
+              <svg class="btn-svg-icon" viewBox="0 0 24 24">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+              <span>登出</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- 主要內容區 -->
+      <main class="dashboard-main">
+        <!-- 操作工具列 -->
+        <div class="dashboard-toolbar">
+          <div class="toolbar-search-group">
+            <div class="search-input-container">
+              <svg class="search-input-icon" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="input-search" class="form-control search-input" placeholder="依名稱或描述關鍵字查詢腳本...">
+            </div>
+          </div>
+
+          <div class="toolbar-actions">
+            <div class="page-size-selector-group">
+              <label for="select-page-size" class="form-hint">每頁筆數：</label>
+              <select id="select-page-size" class="page-size-select">
+                <option value="5">5 筆</option>
+                <option value="10" selected>10 筆</option>
+                <option value="20">20 筆</option>
+                <option value="50">50 筆</option>
+              </select>
+            </div>
+            <button id="btn-open-upload" class="btn btn-primary">
+              <svg class="btn-svg-icon" viewBox="0 0 24 24">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>上傳腳本</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 腳本資料表格卡片 -->
+        <div class="table-card">
+          <div class="table-responsive">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>名稱</th>
+                  <th>描述</th>
+                  <th>腳本文件相對路徑</th>
+                  <th>上傳人</th>
+                  <th>上傳時間</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="scripts-table-body">
+                <!-- 資料由 JavaScript 動態渲染 -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 空狀態 (無資料時顯示) -->
+          <div id="scripts-empty-state" class="empty-state-box hidden">
+            <svg class="empty-state-icon" viewBox="0 0 24 24">
+              <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+              <polyline points="13 2 13 9 20 9"></polyline>
+            </svg>
+            <div class="empty-state-title">目前無任何腳本</div>
+            <div class="empty-state-desc">請點擊上方「+ 上傳腳本」按鈕新增您的第一個 Node.js 執行腳本。</div>
+          </div>
+
+          <!-- 分頁控制項 -->
+          <div class="table-pagination-footer">
+            <div id="pagination-info" class="pagination-info">
+              載入中...
+            </div>
+            <div class="pagination-nav">
+              <button id="btn-prev-page" class="page-num-btn" title="上一頁">
+                <svg class="btn-svg-icon" viewBox="0 0 24 24">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <div id="page-numbers-container" class="pagination-nav">
+                <!-- 頁碼按鈕由 JavaScript 渲染 -->
+              </div>
+              <button id="btn-next-page" class="page-num-btn" title="下一頁">
+                <svg class="btn-svg-icon" viewBox="0 0 24 24">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <!-- ==========================================
+       通用 Modal 容器 (由 modal.js 動態掛載與控制)
+       ========================================== -->
+  <div id="modal-container"></div>
+
+  <!-- ==========================================
+       Toast 浮動通知容器
+       ========================================== -->
+  <div id="toast-container"></div>
+
+  <!-- 純原生模組化前端主程式 (禁止行內腳本) -->
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

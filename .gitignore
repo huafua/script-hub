@@ -1,0 +1,7 @@
+node_modules
+
+# data 目錄中完成登錄不需要之動態資料與紀錄
+data/scripts.json
+data/logs.json
+data/sessions.json
+data/*.tmp

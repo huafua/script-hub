@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>系統說明文件 (README) - JS ScriptHub</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/readme.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 頂部導航列 -->
+    <header class="readme-page-header">
+      <div class="readme-header-content">
+        <div class="readme-brand-group">
+          <div class="brand-logo-wrapper">
+            <svg class="brand-logo-icon" viewBox="0 0 24 24">
+              <polyline points="4 17 10 11 4 5"></polyline>
+              <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
+          </div>
+          <span class="readme-brand-title">JS ScriptHub</span>
+          <span class="readme-doc-badge">系統說明文檔</span>
+        </div>
+
+        <a href="/" class="btn btn-secondary btn-sm" title="返回登入或控制台">
+          <svg class="btn-svg-icon" viewBox="0 0 24 24">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>返回登入頁</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- 文檔內容主區域 -->
+    <main class="readme-container">
+      <article class="readme-card">
+        <div id="readme-content" class="markdown-body">
+          <div class="readme-loading-state">
+            <div class="readme-loading-spinner"></div>
+            <span>正在解析並渲染 README.md 內容...</span>
+          </div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <!-- 純原生模組化讀取與解析腳本 (禁止行內腳本) -->
+  <script type="module" src="/js/readme.js"></script>
+</body>
+</html>

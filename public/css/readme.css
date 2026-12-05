@@ -1,0 +1,241 @@
+/* ==========================================================================
+   README 渲染頁專用樣式 (Markdown Reader Styles - Light Theme)
+   ========================================================================== */
+
+.readme-page-header {
+  height: 64px;
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+.readme-header-content {
+  max-width: 1080px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.readme-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.readme-brand-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.readme-doc-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background-color: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid rgba(79, 70, 229, 0.2);
+}
+
+.readme-container {
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 36px 24px 60px;
+  flex: 1;
+}
+
+.readme-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 48px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================================================
+   Markdown 排版樣式 (Markdown Typography)
+   ========================================================================== */
+.markdown-body {
+  color: var(--text-main);
+  line-height: 1.7;
+  font-size: 0.96rem;
+  word-wrap: break-word;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4 {
+  color: var(--text-main);
+  font-weight: 700;
+  margin-top: 32px;
+  margin-bottom: 16px;
+  line-height: 1.35;
+}
+
+.markdown-body h1 {
+  font-size: 1.95rem;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+  margin-top: 0;
+}
+
+.markdown-body h2 {
+  font-size: 1.45rem;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.markdown-body h3 {
+  font-size: 1.2rem;
+}
+
+.markdown-body h4 {
+  font-size: 1.05rem;
+}
+
+.markdown-body p {
+  margin-bottom: 16px;
+}
+
+.markdown-body strong {
+  font-weight: 700;
+  color: #000000;
+}
+
+.markdown-body a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.markdown-body a:hover {
+  text-decoration: underline;
+}
+
+.markdown-body hr {
+  border: none;
+  height: 1px;
+  background-color: var(--border-color);
+  margin: 32px 0;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  margin-bottom: 18px;
+  padding-left: 28px;
+}
+
+.markdown-body li {
+  margin-bottom: 6px;
+}
+
+.markdown-body blockquote {
+  padding: 12px 18px;
+  border-left: 4px solid var(--primary);
+  background-color: #f8fafc;
+  color: var(--text-secondary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 18px 0;
+}
+
+/* 行內代碼 */
+.markdown-body code:not(pre code) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.86rem;
+  background-color: #f1f5f9;
+  color: #0369a1;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #e0f2fe;
+}
+
+/* 代碼區塊 */
+.markdown-body pre {
+  background-color: #0b0f19;
+  border: 1px solid #1e293b;
+  border-radius: var(--radius-md);
+  padding: 18px;
+  overflow-x: auto;
+  margin: 20px 0;
+  position: relative;
+}
+
+.markdown-body pre code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+  display: block;
+}
+
+/* 表格排版 */
+.markdown-table-wrapper {
+  overflow-x: auto;
+  margin: 22px 0;
+}
+
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.markdown-body th {
+  background-color: #f8fafc;
+  color: var(--text-main);
+  font-weight: 600;
+  padding: 12px 16px;
+  border: 1px solid var(--border-color);
+  text-align: left;
+}
+
+.markdown-body td {
+  padding: 12px 16px;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.markdown-body tbody tr:nth-child(even) {
+  background-color: #fafbfd;
+}
+
+/* 載入中骨架 */
+.readme-loading-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.readme-loading-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(79, 70, 229, 0.15);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+  .readme-card {
+    padding: 24px 18px;
+  }
+}

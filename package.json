@@ -1,0 +1,25 @@
+{
+  "name": "script-hub",
+  "version": "1.0.0",
+  "description": "ScriptHub - Node.js Script Execution and Management Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/test_all.js test/test_cli.js"
+  },
+  "keywords": [
+    "script-hub",
+    "formula",
+    "runner",
+    "cli"
+  ],
+  "type": "module",
+  "bin": {
+    "script-hub": "./bin/script-hub.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "multer": "^2.5.0"
+  }
+}
